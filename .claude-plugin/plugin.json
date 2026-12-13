@@ -1,17 +1,17 @@
 {
-  "name": "adhd-reader",
-  "displayName": "ADHD Reader",
-  "version": "1.1.4",
+  "name": "adhd-reader-plus",
+  "displayName": "ADHD Reader Plus",
+  "version": "1.0.0",
   "description": "Bolds the first letters of each word in Claude's replies so text is easier to scan. Toggle with one click, five intensity levels, nine languages.",
   "author": {
     "name": "ubrnnn"
   },
-  "homepage": "https://github.com/UBRN/adhd-reader",
-  "repository": "https://github.com/UBRN/adhd-reader",
-  "documentationUrl": "https://github.com/UBRN/adhd-reader#readme",
-  "supportUrl": "https://github.com/UBRN/adhd-reader/issues",
-  "privacyPolicyUrl": "https://github.com/UBRN/adhd-reader#privacy",
-  "termsOfServiceUrl": "https://github.com/UBRN/adhd-reader/blob/main/LICENSE",
+  "homepage": "https://github.com/UBRN/adhd-reader-plus",
+  "repository": "https://github.com/UBRN/adhd-reader-plus",
+  "documentationUrl": "https://github.com/UBRN/adhd-reader-plus#readme",
+  "supportUrl": "https://github.com/UBRN/adhd-reader-plus/issues",
+  "privacyPolicyUrl": "https://github.com/UBRN/adhd-reader-plus#privacy",
+  "termsOfServiceUrl": "https://github.com/UBRN/adhd-reader-plus/blob/main/LICENSE",
   "license": "MIT",
   "keywords": ["reading", "readability", "accessibility", "typography", "bold", "transcript"],
   "types": "./types/index.d.ts",
@@ -19,13 +19,13 @@
     "language": {
       "type": "string",
       "title": "Language",
-      "description": "Language of the ADHD Reader labels and messages. Type a name or code: English, Türkçe, Español, Português (Brasil), Deutsch, Français, Русский, 日本語, 简体中文 (or en, tr, es, pt-BR, de, fr, ru, ja, zh-Hans). Auto uses English.",
+      "description": "Language of the ADHD Reader Plus labels and messages. Type a name or code: English, Türkçe, Español, Português (Brasil), Deutsch, Français, Русский, 日本語, 简体中文 (or en, tr, es, pt-BR, de, fr, ru, ja, zh-Hans). Auto uses English.",
       "default": "Auto"
     },
     "showBand": {
       "type": "boolean",
       "title": "Show band",
-      "description": "Show the ADHD Reader controls above the prompt.",
+      "description": "Show the ADHD Reader Plus controls above the prompt.",
       "default": true
     }
   }

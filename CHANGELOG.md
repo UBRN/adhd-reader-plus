@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 (ADHD Reader Plus)
+
+- ADHD Reader is now ADHD Reader Plus, at github.com/UBRN/adhd-reader-plus. The command is `/adhd-reader-plus`; `/okuma` still works.
+- The same features as ADHD Reader 1.1.4. The on/off and level choice starts again from the default.
+
+The entries below are from ADHD Reader.
+
 ## 1.1.4
 
 - Headings are left as written. Some screens drew the bold inside a heading as literal `**` marks.

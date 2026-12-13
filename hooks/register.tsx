@@ -6,12 +6,12 @@ import { bionic } from './bionic.js'
 import { MESSAGES, cells, fmt, fromName, normalize } from './i18n.js'
 import type { Messages } from './i18n.js'
 
-const COMMAND = 'adhd-reader'
+const COMMAND = 'adhd-reader-plus'
 const ALIAS = 'okuma' // Turkish name, listed only when the interface is Turkish
 const DEFAULTS: AdhdReaderSettings = { enabled: true, level: 3 }
 // The session's copy of the saved choice: filled at session start and on each change,
 // empty again after /clear, /resume and /branch, which reset the session state.
-const settings = atom({ plugin: 'adhd-reader', key: 'settings' } as const, null)
+const settings = atom({ plugin: 'adhd-reader-plus', key: 'settings' } as const, null)
 
 // Cells between the band's toggle, level stepper and preview.
 const GAP = 2
@@ -77,7 +77,7 @@ export const width = ([toggle, level, preview]: Row) =>
 // The fullest row that fits; when even the last does not, the terminal wraps or cuts it.
 export function layout(t: Messages, { enabled, level }: AdhdReaderSettings, columns: number): Row {
   const box = enabled ? '[x]' : '[ ]'
-  const long = `${box} ADHD Reader`
+  const long = `${box} ADHD Reader Plus`
   const short = `${box} ADHD`
   // Padded to the language's widest level name, so `+` and the preview never move.
   const widest = Math.max(...([1, 2, 3, 4, 5] as const).map(n => cells(levelName(t, n))))
@@ -138,9 +138,9 @@ export const register: Register = (on, options) => {
     }),
   )
 
-  on('config.describe', { key: ['adhd-reader.language', 'adhd-reader.showBand'] }, ($, e, next) =>
+  on('config.describe', { key: ['adhd-reader-plus.language', 'adhd-reader-plus.showBand'] }, ($, e, next) =>
     next(
-      e.key === 'adhd-reader.language'
+      e.key === 'adhd-reader-plus.language'
         ? { ...e, label: t.languageLabel, description: t.languageHelp }
         : { ...e, label: t.showBandLabel, description: t.showBandHelp },
     ),
@@ -180,13 +180,13 @@ export const register: Register = (on, options) => {
     const value = await current($)
     const [toggle, levelText, preview] = layout(t, value, e.props.bodyColumns)
     const { Box, Button, Text } = $.ui.resolve(e)
-    // Any level change turns the reader on, as `/adhd-reader <n>` does.
+    // Any level change turns the reader on, as `/adhd-reader-plus <n>` does.
     const by = (n: 1 | -1) => () => change($, v => ({ enabled: true, level: step(v.level, n) }))
     // A one-cell blank holds a missing step's place, so nothing after it moves.
     const blank = <Text> </Text>
     return (
       <Box flexDirection="column">
-        <Box key="adhd-reader" columnGap={GAP}>
+        <Box key="adhd-reader-plus" columnGap={GAP}>
           <Button key="toggle" plain label={toggle} dimColor onPress={() => change($, v => ({ ...v, enabled: !v.enabled }))} />
           {levelText === undefined ? null : (
             <Box columnGap={1}>

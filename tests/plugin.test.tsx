@@ -6,7 +6,7 @@ import { layout, width } from '../hooks/register.js'
 import { MESSAGES, cells, fromName } from '../hooks/i18n.js'
 import type { Lang } from '../hooks/i18n.js'
 
-const PLUGIN = 'adhd-reader'
+const PLUGIN = 'adhd-reader-plus'
 const SURFACES = ['terminal', 'desktop'] as const
 const LANGS = Object.keys(MESSAGES) as Lang[]
 const REPLY =
@@ -106,15 +106,15 @@ const describe = ($: any, command: string) =>
 test('English by default: band, toasts and command description', async ($, on) => {
   const w = world(on)
   await start($)
-  expect(w.toasts[0]).toContain('ADHD Reader bolds')
+  expect(w.toasts[0]).toContain('ADHD Reader Plus bolds')
   for (const surface of SURFACES) {
     const ui = await band($, surface)
-    expect((await ui.find({ key: 'toggle' }))?.text).toBe('[x] ADHD Reader')
+    expect((await ui.find({ key: 'toggle' }))?.text).toBe('[x] ADHD Reader Plus')
     expect((await ui.find({ key: 'level' }))?.text).toBe('Medium 3/5   ')
     await ui.unmount()
   }
   await run($, 'off')
-  expect(w.last()).toBe('ADHD Reader off. /adhd-reader turns it back on.')
+  expect(w.last()).toBe('ADHD Reader Plus off. /adhd-reader-plus turns it back on.')
   expect((await describe($, PLUGIN)).description).toBe(MESSAGES.en.description)
   expect((await describe($, PLUGIN)).argumentHint).toBe('[on | off | 1-5 | help]')
   expect((await describe($, 'okuma')).isHidden).toBe(true)
@@ -126,14 +126,14 @@ test('Turkish chosen in /config, whatever Claude Code itself is set to', { optio
   expect(w.toasts[0]).toContain('/okuma yardım')
   for (const surface of SURFACES) {
     const ui = await band($, surface)
-    expect((await ui.find({ key: 'toggle' }))?.text).toBe('[x] ADHD Reader')
+    expect((await ui.find({ key: 'toggle' }))?.text).toBe('[x] ADHD Reader Plus')
     expect((await ui.find({ key: 'level' }))?.text).toBe('Orta 3/5    ')
     await ui.unmount()
   }
   await run($, 'kapat', 'okuma')
-  expect(w.last()).toBe('ADHD Reader kapalı. /okuma yeniden açar.')
+  expect(w.last()).toBe('ADHD Reader Plus kapalı. /okuma yeniden açar.')
   await run($, '4', 'okuma')
-  expect(w.last()).toBe('ADHD Reader açık: Güçlü (4/5)')
+  expect(w.last()).toBe('ADHD Reader Plus açık: Güçlü (4/5)')
   await run($, 'xyz', 'okuma')
   expect(w.toasts.slice(-2)).toEqual([
     '"xyz" geçerli bir seçenek değil. Seviyeler 1 (hafif) ile 5 (en güçlü) arası.',
@@ -149,9 +149,9 @@ test('/config rows are labeled in the chosen language', { options: { language: '
   await start($)
   const row = (key: string) =>
     $.config.describe({ key, label: key, isHidden: false, provider: { plugin: PLUGIN, tier: 'user' } })
-  expect((await row('adhd-reader.language')).label).toBe('Sprache')
-  expect((await row('adhd-reader.showBand')).label).toBe('Leiste anzeigen')
-  expect((await row('adhd-reader.showBand')).description).toBe(MESSAGES.de.showBandHelp)
+  expect((await row('adhd-reader-plus.language')).label).toBe('Sprache')
+  expect((await row('adhd-reader-plus.showBand')).label).toBe('Leiste anzeigen')
+  expect((await row('adhd-reader-plus.showBand')).description).toBe(MESSAGES.de.showBandHelp)
 })
 
 for (const language of ['Auto', '', 'Klingon'])
@@ -178,7 +178,7 @@ test('a level argument while off turns the reader on at that level', async ($, o
   await run($, 'off')
   await run($, '5')
   expect(w.store.settings).toEqual({ enabled: true, level: 5 })
-  expect(w.last()).toBe('ADHD Reader on: Strongest (5/5)')
+  expect(w.last()).toBe('ADHD Reader Plus on: Strongest (5/5)')
 })
 
 test('language detection helpers', () => {
@@ -324,10 +324,10 @@ test('arguments in any language and case; nothing reaches the transcript', async
     expect(w.store.settings).toEqual({ enabled, level })
   }
   await run($, 'status')
-  expect(w.last()).toBe('ADHD Reader on: Strong (4/5)')
+  expect(w.last()).toBe('ADHD Reader Plus on: Strong (4/5)')
   await run($, 'help')
   const { band, controls } = MESSAGES.en
-  expect(w.toasts.slice(-3)).toEqual([band, controls, 'Usage: /adhd-reader [on | off | toggle | status | help | 1-5]'])
+  expect(w.toasts.slice(-3)).toEqual([band, controls, 'Usage: /adhd-reader-plus [on | off | toggle | status | help | 1-5]'])
 })
 
 test('invalid arguments say what was wrong and change nothing', async ($, on) => {
@@ -342,7 +342,7 @@ test('invalid arguments say what was wrong and change nothing', async ($, on) =>
     expect(w.store.settings).toEqual(before)
     expect(w.toasts.slice(count)).toEqual([
       `"${args}" is not an option. Levels are 1 (light) to 5 (strongest).`,
-      'Usage: /adhd-reader [on | off | toggle | status | help | 1-5]',
+      'Usage: /adhd-reader-plus [on | off | toggle | status | help | 1-5]',
     ])
   }
   // The argument is echoed on one line, cut short.
@@ -376,7 +376,7 @@ test('band keeps the band beneath it, toggles and steps the level', async ($, on
     expect((await ui.find({ key: 'less' }))?.text).toBe('-')
     expect((await ui.find({ key: 'more' }))?.text).toBe('+')
     await ui.press({ key: 'toggle' })
-    expect((await ui.find({ key: 'toggle' }))?.text).toBe('[ ] ADHD Reader')
+    expect((await ui.find({ key: 'toggle' }))?.text).toBe('[ ] ADHD Reader Plus')
     expect(w.store.settings).toEqual({ enabled: false, level: 3 })
     await ui.press({ key: 'toggle' })
     await ui.press({ key: 'more' })
@@ -397,7 +397,7 @@ test('band controls are plain, with no letter that would only work after ctrl+x 
       expect(button.props.plain).toBe(true)
       expect(button.props.hotkey).toBeUndefined()
     }
-    expect(await row(ui)).toBe('[x] ADHD Reader  - Medium 3/5    +  Easier reading')
+    expect(await row(ui)).toBe('[x] ADHD Reader Plus  - Medium 3/5    +  Easier reading')
     await ui.unmount()
   }
 })
@@ -440,7 +440,7 @@ test('off collapses the band to the toggle alone', async ($, on) => {
   await run($, 'off')
   for (const surface of SURFACES) {
     const ui = await band($, surface)
-    expect(await row(ui)).toBe('[ ] ADHD Reader')
+    expect(await row(ui)).toBe('[ ] ADHD Reader Plus')
     for (const key of ['less', 'level', 'more', 'preview']) expect(await ui.find({ key })).toBeUndefined()
     await ui.unmount()
   }
@@ -454,13 +454,13 @@ test('at 1 and 5 the missing step keeps its cell, so nothing shifts', async ($, 
     let ui = await band($, surface)
     expect(await ui.find({ key: 'less' })).toBeUndefined()
     expect(await ui.find({ key: 'more' })).toBeDefined()
-    expect(await row(ui)).toBe('[x] ADHD Reader    Light 1/5     +  Easier reading')
+    expect(await row(ui)).toBe('[x] ADHD Reader Plus    Light 1/5     +  Easier reading')
     await ui.unmount()
     await run($, '5')
     ui = await band($, surface)
     expect(await ui.find({ key: 'more' })).toBeUndefined()
     expect(await ui.find({ key: 'less' })).toBeDefined()
-    expect(await row(ui)).toBe('[x] ADHD Reader  - Strongest 5/5    Easier reading')
+    expect(await row(ui)).toBe('[x] ADHD Reader Plus  - Strongest 5/5    Easier reading')
     await ui.unmount()
   }
 })
@@ -553,14 +553,14 @@ test('narrow widths drop the preview, the level name, the long name, then the le
     await ui.unmount()
   }
   expect(rows).toEqual({
-    75: '[x] ADHD Reader  - Medium 3/5    +  Easier reading',
-    40: '[x] ADHD Reader  - Medium 3/5    +',
-    35: '[x] ADHD Reader  - Medium 3/5    +',
-    25: '[x] ADHD Reader  - 3/5 +',
+    75: '[x] ADHD Reader Plus  - Medium 3/5    +  Easier reading',
+    40: '[x] ADHD Reader Plus  - Medium 3/5    +',
+    35: '[x] ADHD Reader Plus  - 3/5 +',
+    25: '[x] ADHD  - 3/5 +',
     20: '[x] ADHD  - 3/5 +',
     17: '[x] ADHD  - 3/5 +',
-    16: '[x] ADHD Reader',
-    15: '[x] ADHD Reader',
+    16: '[x] ADHD',
+    15: '[x] ADHD',
     8: '[x] ADHD',
   })
 })
@@ -667,7 +667,7 @@ test('settings survive a restart', async ($, on) => {
   store.settings = { enabled: true, level: 2 }
   await start($)
   await run($, 'status')
-  expect(w.last()).toBe('ADHD Reader on: Light+ (2/5)')
+  expect(w.last()).toBe('ADHD Reader Plus on: Light+ (2/5)')
   for (const surface of SURFACES) {
     const ui = await band($, surface)
     expect((await ui.find({ key: 'level' }))?.text).toBe('Light+ 2/5   ')
@@ -680,7 +680,7 @@ test('the saved choice comes back after /clear, /resume and /branch', async ($, 
   world(on, { store })
   // Those commands empty the session state and start no new session: the first draw reads the store.
   const ui = await band($, 'terminal')
-  expect((await ui.find({ key: 'toggle' }))?.props.label).toBe('[ ] ADHD Reader')
+  expect((await ui.find({ key: 'toggle' }))?.props.label).toBe('[ ] ADHD Reader Plus')
   await ui.press({ key: 'toggle' })
   expect((await ui.find({ key: 'level' }))?.text).toBe('Light 1/5    ')
   expect(store.settings).toEqual({ enabled: true, level: 1 })
@@ -700,15 +700,15 @@ test('a change builds on what another session saved', async ($, on) => {
 test('corrupt stored settings fall back field by field', async ($, on) => {
   const store: Record<string, unknown> = {}
   const w = world(on, { store })
-  const off = 'ADHD Reader off. /adhd-reader turns it back on.'
+  const off = 'ADHD Reader Plus off. /adhd-reader-plus turns it back on.'
   const cases: [unknown, string][] = [
-    [{ enabled: true, level: 99 }, 'ADHD Reader on: Medium (3/5)'],
-    [{ enabled: 'no', level: 2 }, 'ADHD Reader on: Light+ (2/5)'],
+    [{ enabled: true, level: 99 }, 'ADHD Reader Plus on: Medium (3/5)'],
+    [{ enabled: 'no', level: 2 }, 'ADHD Reader Plus on: Light+ (2/5)'],
     [{ enabled: false, level: 2.5 }, off],
-    [{ enabled: true, level: '4' }, 'ADHD Reader on: Medium (3/5)'],
-    ['junk', 'ADHD Reader on: Medium (3/5)'],
-    [null, 'ADHD Reader on: Medium (3/5)'],
-    [[1, 2], 'ADHD Reader on: Medium (3/5)'],
+    [{ enabled: true, level: '4' }, 'ADHD Reader Plus on: Medium (3/5)'],
+    ['junk', 'ADHD Reader Plus on: Medium (3/5)'],
+    [null, 'ADHD Reader Plus on: Medium (3/5)'],
+    [[1, 2], 'ADHD Reader Plus on: Medium (3/5)'],
   ]
   for (const [saved, expected] of cases) {
     store.settings = saved
@@ -727,7 +727,7 @@ test('intro shows once, and only in an interactive session', async ($, on) => {
   expect(w.toasts).toHaveLength(0)
   await start($)
   const { intro, band, screen } = MESSAGES.en
-  expect(w.toasts).toEqual([intro.replace('{cmd}', 'adhd-reader'), band, screen])
+  expect(w.toasts).toEqual([intro.replace('{cmd}', 'adhd-reader-plus'), band, screen])
   expect(store.introSeen).toBe(true)
   await start($)
   expect(w.toasts).toHaveLength(3)

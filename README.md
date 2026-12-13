@@ -1,4 +1,4 @@
-# ADHD Reader
+# ADHD Reader Plus
 
 Bolds the first letters of each word in Claude's replies so text is easier to scan.
 
@@ -7,34 +7,44 @@ Bolds the first letters of each word in Claude's replies so text is easier to sc
 Inside Claude Code:
 
 ```
-/plugin marketplace add UBRN/adhd-reader
-/plugin install adhd-reader@adhd-reader
+/plugin marketplace add UBRN/adhd-reader-plus
+/plugin install adhd-reader-plus@adhd-reader-plus
 ```
 
 Or in one command:
 
 ```
-/plugin install adhd-reader --marketplace UBRN/adhd-reader
+/plugin install adhd-reader-plus --marketplace UBRN/adhd-reader-plus
 ```
 
 Or from a terminal:
 
 ```
-claude plugin marketplace add UBRN/adhd-reader
-claude plugin install adhd-reader@adhd-reader
+claude plugin marketplace add UBRN/adhd-reader-plus
+claude plugin install adhd-reader-plus@adhd-reader-plus
 ```
 
 Then run `/reload-plugins` or start a new session.
+
+### Coming from ADHD Reader
+
+ADHD Reader Plus is the new name of ADHD Reader, which is no longer updated. Remove the old one first, or both draw a band: run `/plugin`, find ADHD Reader in the Installed tab and uninstall it, wherever you installed it from. If you added its GitHub marketplace, you can remove that too:
+
+```
+/plugin marketplace remove adhd-reader
+```
+
+Then install ADHD Reader Plus as above. The command is now `/adhd-reader-plus` (`/okuma` still works). Your on/off and level choice, and the `language` and `showBand` options in `/config`, start again from their defaults.
 
 ## Use
 
 A band above the prompt shows the current state:
 
 ```
-[x] ADHD Reader  - Medium 3/5    +  Easier reading
+[x] ADHD Reader Plus  - Medium 3/5    +  Easier reading
 ```
 
-`[x]` switches the reader on or off, `-` and `+` lower or raise the level, and the two words at the end show how replies look at that level. While the reader is off the band shows only `[ ] ADHD Reader`.
+`[x]` switches the reader on or off, `-` and `+` lower or raise the level, and the two words at the end show how replies look at that level. While the reader is off the band shows only `[ ] ADHD Reader Plus`.
 
 Click a control, or use the keyboard:
 
@@ -44,19 +54,19 @@ Click a control, or use the keyboard:
 
 On a narrow terminal the band drops the preview first, then the level name (`3/5` stays), then shortens its name to `ADHD`, and on a terminal under 17 columns shows only the toggle. The level name is padded to the longest one, and at level 1 and 5 the step that cannot be taken is left blank, so the other controls stay in place at every level.
 
-The `/adhd-reader` command does the same from the prompt:
+The `/adhd-reader-plus` command does the same from the prompt:
 
 ```
-/adhd-reader          toggle on or off
-/adhd-reader on
-/adhd-reader off
-/adhd-reader toggle
-/adhd-reader status
-/adhd-reader help     show the band keys and these arguments
-/adhd-reader 1-5      set the level (1 is light, 5 is strong)
+/adhd-reader-plus          toggle on or off
+/adhd-reader-plus on
+/adhd-reader-plus off
+/adhd-reader-plus toggle
+/adhd-reader-plus status
+/adhd-reader-plus help     show the band keys and these arguments
+/adhd-reader-plus 1-5      set the level (1 is light, 5 is strong)
 ```
 
-Any level change, from the band or the command, also switches the reader on. The arguments also work in all nine interface languages (`/adhd-reader kapat`, `/adhd-reader aus`). An argument it does not know shows what was wrong and the valid choices. Your choice is remembered between sessions. `/okuma` is a Turkish alias; it is listed in the command menu only when the interface language is Türkçe.
+Any level change, from the band or the command, also switches the reader on. The arguments also work in all nine interface languages (`/adhd-reader-plus kapat`, `/adhd-reader-plus aus`). An argument it does not know shows what was wrong and the valid choices. Your choice is remembered between sessions. `/okuma` is a Turkish alias; it is listed in the command menu only when the interface language is Türkçe.
 
 ## Settings
 
@@ -69,7 +79,7 @@ Open `/config` to change:
 
 Claude Code 2.1.289 or newer, in the terminal or in the Code tab of the Desktop app. In the Desktop app, `/status` shows the Claude Code version. If you follow the stable update channel, wait until it reaches 2.1.289; before that the plugin installs but does nothing.
 
-It does not draw in the VS Code extension, in `claude -p` runs or in Desktop sessions under WSL. To check that it loaded, run `/plugin`: the Installed tab lists `adhd-reader` with its mod active.
+It does not draw in the VS Code extension, in `claude -p` runs or in Desktop sessions under WSL. To check that it loaded, run `/plugin`: the Installed tab lists `adhd-reader-plus` with its mod active.
 
 ## What it changes
 
@@ -78,8 +88,8 @@ The plugin registers up to seven hooks. Each one is listed here with the event i
 - `ui.render` on the reply component: rewrites only how Claude's replies are drawn on screen, bolding the first letters of each word. The stored conversation and what is sent to the model are unchanged.
 - `ui.render` on the area above the prompt: draws the band with the on/off switch, the level controls and a two-word preview, and keeps whatever else is drawn there.
 - `ui.render` on the mode labels in the prompt footer, only while `showBand` is off: adds `adhd <level>/5` while the reader is on and keeps the other labels.
-- `session.start`: registers the `/adhd-reader` command and the `/okuma` alias, restores your saved on/off and level choice, shows a one-time introduction message. After `/clear`, `/resume` and `/branch`, which start no new session, the band and replies read the saved choice directly.
-- `command.run`: handles `/adhd-reader` and `/okuma`. It answers with a short on-screen message and adds nothing to the conversation.
+- `session.start`: registers the `/adhd-reader-plus` command and the `/okuma` alias, restores your saved on/off and level choice, shows a one-time introduction message. After `/clear`, `/resume` and `/branch`, which start no new session, the band and replies read the saved choice directly.
+- `command.run`: handles `/adhd-reader-plus` and `/okuma`. It answers with a short on-screen message and adds nothing to the conversation.
 - `command.describe`: translates the description and argument hint of its own two commands, and hides `/okuma` unless the interface language is Türkçe.
 - `config.describe`: translates the labels and descriptions of its own two `/config` rows, `language` and `showBand`.
 
